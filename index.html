@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hostel Fogo – Praia do Rosa</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Seção 1: Cabeçalho + menu -->
+  <header class="cabecalho">
+    <a href="#inicio" class="logo">Hostel Fogo</a>
+
+    <nav class="menu" aria-label="Menu principal">
+      <!-- Botão ☰: só aparece no celular. aria-expanded diz se o menu está aberto -->
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-lista" aria-label="Abrir menu">☰</button>
+
+      <ul id="menu-lista" class="menu-lista">
+        <li><a href="#diferenciais">Diferenciais</a></li>
+        <li><a href="#quartos">Quartos</a></li>
+        <li><a href="#localizacao">Localização</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+
+    <a class="botao-reservar" href="https://wa.me/5590998923333?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20reservar%20no%20Hostel%20Fogo.%20%F0%9F%94%A5" target="_blank" rel="noopener">Reservar</a>
+  </header>
+
+  <!-- Esqueleto das seções: só id e título, o conteúdo vem depois -->
+  <main>
+    <section id="inicio" class="secao">
+      <h1>Hostel Fogo</h1>
+    </section>
+
+    <section id="diferenciais" class="secao">
+      <h2>Diferenciais</h2>
+    </section>
+
+    <section id="quartos" class="secao">
+      <h2>Quartos</h2>
+    </section>
+
+    <section id="localizacao" class="secao">
+      <h2>Localização</h2>
+    </section>
+
+    <section id="contato" class="secao">
+      <h2>Contato</h2>
+    </section>
+  </main>
+
+</body>
+</html>
