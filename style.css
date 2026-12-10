@@ -165,6 +165,75 @@ button:focus-visible {
   outline-color: #fff;
 }
 
+/* ===== Seção 4: Diferenciais ===== */
+/* Fundo creme claro; texto quase preto (contraste ≈ 16:1) */
+.diferenciais {
+  min-height: auto; /* troca o 60vh do esqueleto: a altura vem do conteúdo */
+  color: #1a1a1a;
+  background-color: #fff3e0;
+  border-bottom: none;
+}
+
+.diferenciais h2,
+.diferenciais-intro {
+  text-align: center;
+}
+
+.diferenciais h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.diferenciais-intro {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+/* Lista em coluna: um cartão embaixo do outro em qualquer tela */
+.diferenciais-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 40rem;
+  margin: 2rem auto 0;
+  padding: 0;
+  list-style: none; /* tira as bolinhas da lista */
+}
+
+/* Cartão laranja: texto escuro sobre #f48c06 dá contraste ≈ 7:1
+   (texto branco daria só ~2,5:1, difícil de ler) */
+.diferencial {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem; /* ícone à esquerda, texto à direita */
+  padding: 1.25rem;
+  background-color: #f48c06;
+  border-radius: 0.75rem;
+}
+
+/* Círculo creme com o emoji no meio */
+.diferencial-icone {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0; /* não deixa o círculo amassar quando o texto é longo */
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1.75rem;
+  background-color: #fff3e0;
+  border-radius: 50%;
+}
+
+.diferencial h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.diferencial p {
+  margin: 0.25rem 0 0;
+}
+
 /* ===== Tela larga (a partir de 48rem ≈ 768px) ===== */
 @media (min-width: 48rem) {
   .cabecalho {
@@ -200,5 +269,16 @@ button:focus-visible {
 
   .hero-subtitulo {
     font-size: 1.25rem;
+  }
+
+  /* Diferenciais: só cresce um pouco; a lista continua em coluna */
+  .diferenciais h2 {
+    font-size: 2.25rem;
+  }
+
+  .diferencial-icone {
+    width: 4rem;
+    height: 4rem;
+    font-size: 2rem;
   }
 }
