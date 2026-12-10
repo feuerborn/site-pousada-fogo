@@ -109,6 +109,62 @@ button:focus-visible {
   scroll-margin-top: 5rem; /* o título não fica escondido atrás do cabeçalho fixo */
 }
 
+/* ===== Seção 2: Abertura (hero) ===== */
+/* Vem depois de .secao para conseguir trocar o min-height e tirar a borda */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  min-height: 85vh; /* ocupa quase a tela toda */
+  text-align: center;
+  color: #fff;
+  /* Degradê "fogo": começa escuro para o texto branco ficar legível */
+  background: linear-gradient(160deg, #dc2f02 0%, #9d0208 55%, #6a040f 100%);
+  border-bottom: none;
+}
+
+/* Etiqueta pequena com o local */
+.hero-local {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.hero h1 {
+  max-width: 40rem;
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.hero-subtitulo {
+  max-width: 32rem;
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+/* Botão da hero: maior e branco, para se destacar do fundo */
+.botao-hero {
+  margin-top: 0.5rem;
+  padding: 0.875rem 1.75rem;
+  font-size: 1.125rem;
+  color: #9d0208;
+  background-color: #fff;
+}
+
+.botao-hero:hover {
+  background-color: #ffe8d6;
+}
+
+/* Contorno de foco branco: o laranja quase sumiria no fundo vermelho */
+.botao-hero:focus-visible {
+  outline-color: #fff;
+}
+
 /* ===== Tela larga (a partir de 48rem ≈ 768px) ===== */
 @media (min-width: 48rem) {
   .cabecalho {
@@ -136,5 +192,13 @@ button:focus-visible {
 
   .secao {
     padding: 3rem 2rem;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .hero-subtitulo {
+    font-size: 1.25rem;
   }
 }
