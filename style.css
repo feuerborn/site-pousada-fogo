@@ -234,6 +234,109 @@ button:focus-visible {
   margin: 0.25rem 0 0;
 }
 
+/* ===== Seção 5: Quartos ===== */
+.quartos {
+  min-height: auto; /* troca o 60vh do esqueleto: a altura vem do conteúdo */
+  border-bottom: none;
+}
+
+.quartos h2,
+.quartos-intro {
+  text-align: center;
+}
+
+.quartos h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.quartos-intro {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+/* Grade: no celular, 1 coluna (um cartão embaixo do outro) */
+.quartos-lista {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 60rem;
+  margin: 2rem auto 0;
+  padding: 0;
+  list-style: none; /* tira as bolinhas da lista */
+}
+
+/* Cartão: coluna flex para o botão poder ir lá para baixo */
+.quarto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  background-color: #fff;
+  border: 0.0625rem solid #ddd;
+  border-radius: 0.75rem;
+}
+
+/* Caixa no lugar da foto: proporção 4:3, igual a uma foto comum */
+.quarto-foto {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 4 / 3;
+  padding: 1rem;
+  font-size: 0.875rem;
+  text-align: center;
+  color: #555;
+  background-color: #eee;
+  border-radius: 0.5rem;
+}
+
+.quarto h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.quarto-descricao,
+.quarto-preco {
+  margin: 0;
+}
+
+/* Preço em destaque: vermelho-escuro sobre branco (contraste ≈ 10:1) */
+.quarto-preco {
+  color: #9d0208;
+}
+
+.quarto-preco strong {
+  font-size: 1.5rem;
+}
+
+/* margin-top: auto empurra o botão para o fim do cartão,
+   assim os botões ficam alinhados mesmo com textos de tamanhos diferentes */
+.quarto .botao-reservar {
+  margin-top: auto;
+  text-align: center;
+}
+
+/* Espaço reservado da calculadora: borda tracejada = "provisório" */
+.simulador-reservado {
+  max-width: 60rem;
+  margin: 2rem auto 0;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  border: 0.125rem dashed #f48c06;
+  border-radius: 0.75rem;
+}
+
+.simulador-reservado h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.simulador-reservado p {
+  margin: 0;
+}
+
 /* ===== Tela larga (a partir de 48rem ≈ 768px) ===== */
 @media (min-width: 48rem) {
   .cabecalho {
@@ -280,5 +383,14 @@ button:focus-visible {
     width: 4rem;
     height: 4rem;
     font-size: 2rem;
+  }
+
+  /* Quartos: 2 colunas = cartões em duplas */
+  .quartos h2 {
+    font-size: 2.25rem;
+  }
+
+  .quartos-lista {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
