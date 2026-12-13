@@ -39,20 +39,25 @@ O projeto só tem `BRIEFING.md` e `CLAUDE.md`. A estrutura completa tem 11 seç�
   - Compartilhado feminino: 10 camas
   - Privativo casal com banheiro próprio: 3 quartos
   - Privativo casal com banheiro compartilhado: 2 quartos
-- **Calculadora** (`<form>` com `<label>` em todos os campos):
-  - Campos: tipo de quarto (`<select>`), noites (`<input type="number" min="1">`) e hóspedes (`<input type="number" min="1">`).
+- **Calculadora "Simule sua estadia"** (`<form>` com `<label>` em todos os campos), abaixo dos cartões dos quartos:
+  - **Tipo de quarto** (`<select>`): compartilhado misto, compartilhado feminino (só mulheres), privativo com banheiro próprio e privativo sem banheiro.
+  - **Hóspedes** (`<select>`): as opções mudam conforme o quarto escolhido.
+    - Compartilhado misto: de 1 a 8.
+    - Compartilhado feminino: de 1 a 10.
+    - Privativos: uma única opção, "Até 2 pessoas", já selecionada.
+  - **Noites** (`<input type="number" min="1">`): sem máximo; a pessoa digita. Se ficar vazio ou menor que 1 ao calcular, o campo é preenchido automaticamente com 1.
+  - **Botão "Calcular"**: o resultado só aparece ao enviar o formulário (clique ou Enter). O `preventDefault()` impede a página de recarregar.
   - O resultado aparece num `<p aria-live="polite">`, para que leitores de tela anunciem o valor.
-  - Embaixo, o botão **"Reservar esta simulação"** abre o WhatsApp com quarto, noites, hóspedes e valor estimado na mensagem.
-- **Lógica**, adaptada de `orcamento-pousada/script.js` (função `calcularTotal`):
-  - As diárias ficam num objeto no `script.js`, uma por tipo de quarto. Todas começam como `null` com o comentário `// [PREENCHER: diária do ...]`.
-  - **Compartilhados:** total = diária por pessoa × hóspedes × noites.
-  - **Privativos:** mesma lógica original. Cada hóspede acima de 2 soma R$ 40 por noite.
-  - **Desconto:** 10% a partir de 7 noites, para todos os tipos.
-  - **Validação** igual à original: se algum valor for ≤ 0, mostra "Preencha as noites e os hóspedes."
-  - Se a diária ainda for `null`, mostra "Preço em breve — fale com a gente no WhatsApp".
-  - Valor formatado com `toLocaleString("pt-BR", { style: "currency", currency: "BRL" })`, como no projeto antigo.
-  - **Melhoria em relação ao original:** o cálculo roda no `submit` do formulário, e não só no clique do botão. Assim a tecla Enter também calcula. O `preventDefault()` impede que a página recarregue.
-- **Confirmar com a cliente:** a taxa de R$ 40 por hóspede extra e o desconto de 10% vieram do projeto de estudo, não dela. No código, os dois ficam como constantes marcadas "confirmar com a cliente".
+- **Preço (fonte única da verdade):** a diária fica só no HTML, num atributo data-preco no próprio <p class="quarto-preco"> de cada cartão, ao lado do preço visível. Ao mudar um preço, mudar os dois na mesma linha. O JavaScript lê o valor de lá. Nenhum preço é escrito no `script.js`.
+- **Fórmulas:**
+  - Compartilhados: diária por pessoa × hóspedes × noites.
+  - Privativos: diária do quarto × noites.
+  - **Desconto:** 10% a partir de 7 noites, para todos os tipos. O resultado avisa quando o desconto foi aplicado. No topo da calculadora ter escrito fixo "desconto de 10% a partir de 7 dias."
+  - Valor formatado em reais com `toLocaleString("pt-BR", { style: "currency", currency: "BRL" })`, como no projeto `orcamento-pousada`.
+- **Resultado desatualizado:** se a pessoa mudar qualquer campo depois de calcular, o resultado é apagado, e o botão de reserva volta à mensagem padrão até ela calcular de novo.
+- **Botão "Reservar esta simulação"** (WhatsApp, nova aba):
+  - Com cálculo na tela: a mensagem leva o quarto, os hóspedes, as noites e o valor estimado. Exemplo: "Olá! Gostaria de reservar o quarto compartilhado misto para 3 hóspedes, por 4 noites (valor estimado: R$ 960,00)."
+  - Sem cálculo: usa a mensagem padrão do PLANO.
 
 ### 9. Localização (sem mapa) — `<section>`
 - **Objetivo:** responder "onde fica e como chego".
