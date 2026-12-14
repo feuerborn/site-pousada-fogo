@@ -93,8 +93,6 @@ O projeto só tem `BRIEFING.md` e `CLAUDE.md`. A estrutura completa tem 11 seç�
 - Abrir o `index.html` no navegador e testar no modo celular (F12 → ícone de celular).
 - Clicar em cada "Reservar" e conferir se o WhatsApp abre com a mensagem certa.
 - Testar a calculadora:
-  - 6 noites, 2 hóspedes, privativo → sem desconto
+  - 6 noites, privativos, mistos ou femino → sem desconto
   - 7 noites → aplica 10%
-  - 3 hóspedes no privativo → soma R$ 40 por noite
-  - Campos vazios → mostra a mensagem de erro
 - Navegar só com Tab. Conferir o `alt` das imagens, os labels dos campos e a ordem h1 → h2 → h3.
