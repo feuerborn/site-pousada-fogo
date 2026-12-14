@@ -83,7 +83,7 @@
           <div class="quarto-foto">[PREENCHER: foto do quarto compartilhado misto]</div>
           <h3>Compartilhado misto</h3>
           <p class="quarto-descricao">2 quartos, com 8 camas cada. [PREENCHER: descrição do quarto]</p>
-          <p class="quarto-preco" data-preco="80"><strong>R$ 80</strong> por pessoa, por noite</p>
+          <p class="quarto-preco" data-quarto="misto" data-preco="80"><strong>R$ 80</strong> por pessoa, por noite</p>
           <!-- aria-label: diz ao leitor de tela QUAL quarto o botão reserva (os 4 botões têm o mesmo texto) -->
           <a class="botao-reservar" href="https://wa.me/5590998923333?text=Ol%C3%A1!%20Quero%20reservar%20o%20quarto%20compartilhado%20misto." target="_blank" rel="noopener" aria-label="Reservar o quarto compartilhado misto pelo WhatsApp">Reservar este quarto</a>
         </li>
@@ -91,29 +91,75 @@
           <div class="quarto-foto">[PREENCHER: foto do quarto compartilhado feminino]</div>
           <h3>Compartilhado feminino</h3>
           <p class="quarto-descricao">1 quarto só para mulheres, com 10 camas. [PREENCHER: descrição do quarto]</p>
-          <p class="quarto-preco" data-preco="90"><strong>R$ 90</strong> por pessoa, por noite</p>
+          <p class="quarto-preco" data-quarto="feminino" data-preco="90"><strong>R$ 90</strong> por pessoa, por noite</p>
           <a class="botao-reservar" href="https://wa.me/5590998923333?text=Ol%C3%A1!%20Quero%20reservar%20o%20quarto%20compartilhado%20feminino." target="_blank" rel="noopener" aria-label="Reservar o quarto compartilhado feminino pelo WhatsApp">Reservar este quarto</a>
         </li>
         <li class="quarto">
           <div class="quarto-foto">[PREENCHER: foto do quarto privativo com banheiro próprio]</div>
           <h3>Privativo casal com banheiro próprio</h3>
           <p class="quarto-descricao">3 quartos com cama de casal e banheiro próprio. [PREENCHER: descrição do quarto]</p>
-          <p class="quarto-preco" data-preco="280"><strong>R$ 280</strong> por quarto, por noite</p>
+          <p class="quarto-preco" data-quarto="privativo-banheiro" data-preco="280"><strong>R$ 280</strong> por quarto, por noite</p>
           <a class="botao-reservar" href="https://wa.me/5590998923333?text=Ol%C3%A1!%20Quero%20reservar%20o%20quarto%20privativo%20de%20casal%20com%20banheiro%20pr%C3%B3prio." target="_blank" rel="noopener" aria-label="Reservar o quarto privativo de casal com banheiro próprio pelo WhatsApp">Reservar este quarto</a>
         </li>
         <li class="quarto">
-          <div class="quarto-foto">[PREENCHER: foto do quarto privativo com banheiro compartilhado]</div>
+          <div class="quarto-foto">[PREENCHER: foto do quarto privativo sem banheiro]</div>
           <h3>Privativo sem banheiro</h3>
           <p class="quarto-descricao">2 quartos com cama de casal e banheiro compartilhado. [PREENCHER: descrição do quarto]</p>
-          <p class="quarto-preco" data-preco="220"><strong>R$ 220</strong> por quarto, por noite</p>
-          <a class="botao-reservar" href="https://wa.me/5590998923333?text=Ol%C3%A1!%20Quero%20reservar%20o%20quarto%20privativo%20de%20casal%20com%20banheiro%20compartilhado." target="_blank" rel="noopener" aria-label="Reservar o quarto privativo de casal com banheiro compartilhado pelo WhatsApp">Reservar este quarto</a>
+          <p class="quarto-preco" data-quarto="privativo-sem-banheiro" data-preco="220"><strong>R$ 220</strong> por quarto, por noite</p>
+          <a class="botao-reservar" href="https://wa.me/5590998923333?text=Ol%C3%A1!%20Quero%20reservar%20o%20quarto%20privativo%20sem%20banheiro." target="_blank" rel="noopener" aria-label="Reservar o quarto privativo sem banheiro pelo WhatsApp">Reservar este quarto</a>
         </li>
       </ul>
 
-      <!-- Lugar reservado para a calculadora "Simule sua estadia" (próxima etapa) -->
-      <div class="simulador-reservado">
-        <h3>Simule sua estadia</h3>
-        <p>[PREENCHER: calculadora — próxima etapa]</p>
+      <!-- Calculadora "Simule sua estadia".
+           Os preços NÃO ficam aqui: o JavaScript lê o data-preco de cada cartão acima,
+           usando o data-quarto para achar o cartão certo -->
+      <div class="simulador">
+        <h3 id="simulador-titulo">Simule sua estadia</h3>
+        <p class="simulador-aviso">Desconto de 10% a partir de 7 noites.</p>
+
+        <!-- novalidate: quem corrige as noites (vazio ou menor que 1 vira 1) é o JavaScript,
+             e não o balão de erro do navegador -->
+        <form id="simulador-form" class="simulador-form" aria-labelledby="simulador-titulo" novalidate>
+          <div class="campo">
+            <label for="sim-quarto">Tipo de quarto</label>
+            <!-- data-tipo: como calcular; data-max: limite de hóspedes; data-nome: texto da mensagem do WhatsApp -->
+            <select id="sim-quarto" name="quarto">
+              <option value="misto" data-tipo="compartilhado" data-max="8" data-nome="compartilhado misto">Compartilhado misto</option>
+              <option value="feminino" data-tipo="compartilhado" data-max="10" data-nome="compartilhado feminino">Compartilhado feminino (só mulheres)</option>
+              <option value="privativo-banheiro" data-tipo="privativo" data-nome="privativo de casal com banheiro próprio">Privativo com banheiro próprio</option>
+              <option value="privativo-sem-banheiro" data-tipo="privativo" data-nome="privativo sem banheiro">Privativo sem banheiro</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="sim-hospedes">Hóspedes</label>
+            <!-- As opções são refeitas pelo JavaScript conforme o quarto. Estas (1 a 8) são as do misto -->
+            <select id="sim-hospedes" name="hospedes">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="sim-noites">Noites</label>
+            <input type="number" id="sim-noites" name="noites" min="1" step="1" inputmode="numeric">
+          </div>
+
+          <button type="submit" class="botao-calcular">Calcular</button>
+        </form>
+
+        <!-- aria-live="polite": o leitor de tela anuncia o valor quando ele aparece -->
+        <p id="sim-resultado" class="simulador-resultado" aria-live="polite"></p>
+
+        <!-- O link já vem com a mensagem padrão: funciona mesmo sem JavaScript.
+             Depois do cálculo, o JavaScript troca a mensagem pela da simulação -->
+        <a id="sim-reservar" class="botao-reservar" href="https://wa.me/5590998923333?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20reservar%20no%20Hostel%20Fogo.%20%F0%9F%94%A5" target="_blank" rel="noopener">Reservar esta simulação</a>
       </div>
     </section>
 
