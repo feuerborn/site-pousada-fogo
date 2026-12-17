@@ -105,9 +105,9 @@ input:focus-visible {
 
 /* ===== Esqueleto das seções (temporário, para testar os links) ===== */
 .secao {
-  min-height: 60vh;
+  
   padding: 2rem 1rem;
-  border-bottom: 0.0625rem dashed #ccc;
+  
   scroll-margin-top: 5rem; /* o título não fica escondido atrás do cabeçalho fixo */
 }
 
