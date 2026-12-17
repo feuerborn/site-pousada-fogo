@@ -105,9 +105,7 @@ input:focus-visible {
 
 /* ===== Esqueleto das seções (temporário, para testar os links) ===== */
 .secao {
-  
   padding: 2rem 1rem;
-  
   scroll-margin-top: 5rem; /* o título não fica escondido atrás do cabeçalho fixo */
 }
 
@@ -124,7 +122,6 @@ input:focus-visible {
   color: #fff;
   /* Degradê "fogo": começa escuro para o texto branco ficar legível */
   background: linear-gradient(160deg, #dc2f02 0%, #9d0208 55%, #6a040f 100%);
-  border-bottom: none;
 }
 
 /* Etiqueta pequena com o local */
@@ -170,10 +167,8 @@ input:focus-visible {
 /* ===== Seção 4: Diferenciais ===== */
 /* Fundo creme claro; texto quase preto (contraste ≈ 16:1) */
 .diferenciais {
-  min-height: auto; /* troca o 60vh do esqueleto: a altura vem do conteúdo */
   color: #1a1a1a;
   background-color: #fff3e0;
-  border-bottom: none;
 }
 
 .diferenciais h2,
@@ -237,10 +232,7 @@ input:focus-visible {
 }
 
 /* ===== Seção 5: Quartos ===== */
-.quartos {
-  min-height: auto; /* troca o 60vh do esqueleto: a altura vem do conteúdo */
-  border-bottom: none;
-}
+
 
 .quartos h2,
 .quartos-intro {
@@ -409,10 +401,7 @@ input:focus-visible {
 }
 
 /* ===== Seção 9: Localização ===== */
-.localizacao {
-  min-height: auto; /* troca o 60vh do esqueleto: a altura vem do conteúdo */
-  border-bottom: none;
-}
+
 
 .localizacao h2 {
   margin: 0;
@@ -485,11 +474,9 @@ input:focus-visible {
   flex-direction: column;
   align-items: center;
   gap: 1rem;
-  min-height: auto; /* troca o 60vh do esqueleto: a altura vem do conteúdo */
   text-align: center;
   color: #1a1a1a;
   background-color: #fff3e0;
-  border-bottom: none;
 }
 
 .chamada-final h2 {
