@@ -408,6 +408,76 @@ input:focus-visible {
   text-align: center;
 }
 
+/* ===== Seção 9: Localização ===== */
+.localizacao {
+  min-height: auto; /* troca o 60vh do esqueleto: a altura vem do conteúdo */
+  border-bottom: none;
+}
+
+.localizacao h2 {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Grade: no celular, 1 coluna (foto em cima, informações embaixo) */
+.localizacao-conteudo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 60rem;
+  margin: 2rem auto 0;
+}
+
+/* Caixa no lugar da foto: mesmo estilo das fotos dos quartos */
+.localizacao-foto {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 4 / 3;
+  padding: 1rem;
+  font-size: 0.875rem;
+  text-align: center;
+  color: #555;
+  background-color: #eee;
+  border-radius: 0.75rem;
+}
+
+/* Cartão creme com borda laranja, como o simulador */
+.localizacao-info {
+  padding: 1.5rem 1rem;
+  background-color: #fff3e0;
+  border: 0.125rem solid #f48c06;
+  border-radius: 0.75rem;
+}
+
+.localizacao-info h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+/* O 2º título ("Como chegar") ganha espaço acima */
+.localizacao-info address + h3 {
+  margin-top: 1.5rem;
+}
+
+/* O navegador deixa <address> em itálico; aqui voltamos ao normal */
+.localizacao-info address {
+  font-style: normal;
+}
+
+.localizacao-info p {
+  margin: 0;
+}
+
+/* Local em destaque: vermelho-escuro sobre creme (bom contraste) */
+.localizacao-local {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #9d0208;
+}
+
 /* ===== Tela larga (a partir de 48rem ≈ 768px) ===== */
 @media (min-width: 48rem) {
   .cabecalho {
@@ -482,5 +552,19 @@ input:focus-visible {
 
   .simulador .botao-reservar {
     align-self: center; /* não estica o botão na tela larga */
+  }
+
+  /* Localização: 2 colunas = foto à esquerda, informações à direita */
+  .localizacao h2 {
+    font-size: 2.25rem;
+  }
+
+  .localizacao-conteudo {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center; /* centraliza o cartão na altura da foto */
+  }
+
+  .localizacao-info {
+    padding: 2rem;
   }
 }
